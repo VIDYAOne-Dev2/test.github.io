@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get a Domain</title>
+<meta name="claude:search" content="A SaaS dashboard menu called Get a Domain. Users suggest three domain names, track the purchase queue, and follow DNS setup status through pending, in progress and live. Soft pastel red, green, blue and yellow cards. Preview switcher shows every state.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F7F8FB;--card:#fff;--ink:#1F2433;--mute:#667085;--line:#E6E9F0;
+--b1:#EAF2FE;--b2:#C9DDFB;--b3:#2B5FB4;
+--y1:#FFF6D9;--y2:#F4E1A1;--y3:#8A6A00;
+--g1:#E4F7EB;--g2:#BFE6CC;--g3:#1F7A45;
+--r1:#FDEAEA;--r2:#F6C5C5;--r3:#B23A3A;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161C;--card:#1C1F28;--ink:#EEF0F6;--mute:#9AA2B5;--line:#2C303C;
+--b1:#1B2B45;--b2:#2D4A7A;--b3:#8DB6F5;--y1:#3A3318;--y2:#6B5C22;--y3:#EBCB5B;--g1:#183226;--g2:#2C5E43;--g3:#7FD6A3;--r1:#3D2020;--r2:#6E3737;--r3:#F29A9A}}
+:root[data-theme="dark"]{--bg:#14161C;--card:#1C1F28;--ink:#EEF0F6;--mute:#9AA2B5;--line:#2C303C;
+--b1:#1B2B45;--b2:#2D4A7A;--b3:#8DB6F5;--y1:#3A3318;--y2:#6B5C22;--y3:#EBCB5B;--g1:#183226;--g2:#2C5E43;--g3:#7FD6A3;--r1:#3D2020;--r2:#6E3737;--r3:#F29A9A}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:15px;line-height:1.55}
+h1,h2,h3,.pop{font-family:'Poppins',system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+.top h1{font-size:22px;margin:0 0 2px;font-weight:600;letter-spacing:-.2px}
+.top p{margin:0;color:var(--mute)}
+.demo{margin:20px 0 6px;padding:10px 12px;border:1px dashed var(--line);border-radius:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.demo b{font:600 12px 'Poppins';color:var(--mute);margin-right:4px}
+.demo button{font:500 12px 'Poppins';border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 11px;border-radius:99px;cursor:pointer}
+.demo button.on{background:var(--b1);border-color:var(--b2);color:var(--b3)}
+.track{display:flex;align-items:center;margin:18px 0;padding:16px 22px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.node{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 13px 'Poppins';background:var(--card);border:2px solid var(--line);color:var(--mute)}
+.node small{display:block;font-size:12px;color:var(--mute);line-height:1.2}
+.node strong{font:600 13px 'Poppins'}
+.node.done .dot{background:var(--g1);border-color:var(--g2);color:var(--g3)}
+.node.now .dot{background:var(--b1);border-color:var(--b3);color:var(--b3)}
+.line{flex:1;height:3px;border-radius:3px;background:var(--line);margin:0 12px}
+.line.done{background:var(--g2)}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.05)}.c-b{border-top-color:var(--b3)}.c-y{border-top-color:var(--y3)}.c-g{border-top-color:var(--g3)}
+.head{display:flex;gap:14px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.num{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font:600 15px 'Poppins';flex:none}
+.head h2{margin:0;font-size:16px;font-weight:600}.eb{font:600 10.5px 'Poppins';letter-spacing:.8px;text-transform:uppercase;color:var(--mute)}
+.head p{margin:0;color:var(--mute);font-size:13.5px}
+.head .txt{flex:1;min-width:0}
+.c-b .num{background:var(--b1);color:var(--b3)}.c-y .num{background:var(--y1);color:var(--y3)}.c-g .num{background:var(--g1);color:var(--g3)}
+.chip{font:600 12px 'Poppins';padding:5px 12px;border-radius:99px;border:1px solid;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.chip:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-blue{background:var(--b1);border-color:var(--b2);color:var(--b3)}
+.s-yellow{background:var(--y1);border-color:var(--y2);color:var(--y3)}
+.s-green{background:var(--g1);border-color:var(--g2);color:var(--g3)}
+.s-red{background:var(--r1);border-color:var(--r2);color:var(--r3)}
+.s-grey{background:var(--bg);border-color:var(--line);color:var(--mute)}
+.body{padding:22px}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;border:1px solid;font-size:14px;margin-bottom:18px}
+.note i{font-style:normal;display:flex;flex:none;margin-top:1px}.note svg,.lock svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lock svg{width:30px;height:30px;margin-bottom:6px}
+.fld{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fld label{font:500 12px 'Poppins';color:var(--mute);width:22px}
+.fld input[type=text]{flex:1;font:500 15px 'Poppins';padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);outline:none;min-width:0}
+.fld input[type=text]:focus{border-color:var(--b3);background:var(--card)}
+.fld input[disabled]{opacity:.75}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:14px;cursor:pointer}
+.chk input{width:19px;height:19px;accent-color:#2B5FB4;margin-top:2px;flex:none}
+.btn{font:600 14px 'Poppins';border:0;border-radius:10px;padding:12px 22px;cursor:pointer;background:var(--b3);color:#fff}
+:root:not([data-theme="light"]) .btn{color:#0F1830}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.timer{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--y1);border:1px solid var(--y2);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.timer .t{font:600 28px 'Poppins';color:var(--y3);letter-spacing:1px}
+.timer small{display:block;color:var(--y3);font-size:13px}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar>div{height:100%;border-radius:8px;transition:width .5s}
+.lock{text-align:center;padding:26px 10px;color:var(--mute)}
+.lock .ic{font-size:26px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;gap:14px;padding:12px 0;position:relative}
+.steps li:not(:last-child):after{content:"";position:absolute;left:15px;top:44px;bottom:-4px;width:2px;background:var(--line)}
+.ico{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 13px 'Poppins';flex:none;border:2px solid}
+.steps .m{flex:1;min-width:0}
+.steps b{font:600 14px 'Poppins';display:block}
+.steps span.d{color:var(--mute);font-size:13.5px}
+.big{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--g1);border:1px solid var(--g2);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.big .dn{font:600 22px 'Poppins';color:var(--g3);word-break:break-all}
+.big small{color:var(--g3);display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.grid div{border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.grid small{color:var(--mute);display:block;font-size:12px}
+.grid b{font:600 14px 'Poppins'}
+.pct{display:flex;justify-content:space-between;font:600 13px 'Poppins';margin-bottom:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+@media(max-width:600px){.node small,.node strong{display:none}.head{flex-wrap:wrap}.timer .t{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>Get a Domain</h1><p>Tell us the names you like. We will buy and set up your domain for you.</p></div>
+  <div class="demo" id="demo"><b>Preview states:</b></div>
+  <div class="track" id="track"></div>
+  <div id="s1"></div><div id="s2"></div><div id="s3"></div>
+  <div class="legend" id="legend"></div>
+</div>
+<script>
+var stages=['Draft','Submitted','In queue','Confirmed · DNS pending','DNS in progress','Live'];
+var S={stage:0,end:0,d:['','',''],ok:false};
+var DEMO=['acmehq.com','getacme.io','acme.co'];
+var TOTAL=7200000;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function chip(c,t){return '<span class="chip s-'+c+'">'+t+'</span>'}
+function pad(n){return (n<10?'0':'')+n}
+function fmt(ms){ms=Math.max(0,ms);var s=Math.floor(ms/1000);return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)}
+function ic(n){var p={info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'}[n];return '<svg viewBox="0 0 24 24">'+p+'</svg>'}
+function head(cls,n,t,p,ch){return '<div class="head"><div class="num">'+n+'</div><div class="txt"><span class="eb">Step '+n+'</span><h2>'+t+'</h2><p>'+p+'</p></div>'+ch+'</div>'}
+function setStage(n){
+  S.stage=n;
+  if(n>0&&!S.d[0]){S.d=DEMO.slice()}
+  if(n>0)S.ok=true;
+  if(n===1)S.end=Date.now()+107*60000+32000;
+  if(n===0){S.d=['','',''];S.ok=false}
+  render();
+}
+function sec1(){
+  var st=S.stage,locked=st>=2,edit=st<=1;
+  var ch=st===0?chip('blue','Draft'):st===1?chip('yellow','Submitted'):chip('green','Accepted');
+  var h='<div class="card c-b">'+head('b','1','Suggest 3 domain names','Add the names you like. We will pick the best one that is free.',ch)+'<div class="body">';
+  if(st===0)h+='<div class="note s-blue"><i>'+ic('info')+'</i><span>After you submit, you can change your names for <b>2 hours</b>. After that, the request is locked.</span></div>';
+  if(st===1)h+='<div class="timer"><div style="flex:1;min-width:200px"><small>You can edit this request for</small><div class="t" id="tm">'+fmt(S.end-Date.now())+'</div><div class="bar"><div id="tb" style="background:var(--y3);width:'+Math.max(0,(S.end-Date.now())/TOTAL*100)+'%"></div></div></div><small style="max-width:240px">Your request was sent. You can edit it only within 2 hours of the request time.</small></div>';
+  if(locked)h+='<div class="note s-green"><i>'+ic('check')+'</i><span>Your request was accepted. Names are now locked.</span></div>';
+  for(var i=0;i<3;i++)h+='<div class="fld"><label>'+(i+1)+'</label><input type="text" data-i="'+i+'" placeholder="e.g. yourbrand.com" value="'+esc(S.d[i])+'"'+(edit?'':' disabled')+'></div>';
+  if(edit){
+    h+='<label class="chk"><input type="checkbox" id="ok"'+(S.ok?' checked':'')+'><span>I confirm these are the names I want. I understand the request can be edited only within 2 hours.</span></label>';
+    h+='<button class="btn" id="go">'+(st===0?'Submit request':'Save changes')+'</button>';
+  }
+  return h+'</div></div>';
+}
+function sec2(){
+  var st=S.stage,dn=esc(S.d[0]||DEMO[0]);
+  var ch=st<2?chip('grey','Waiting'):st===2?chip('yellow','In queue'):chip('green','Confirmed');
+  var h='<div class="card c-y">'+head('y','2','Your purchased domain','We buy the domain and tell you once it is done.',ch)+'<div class="body">';
+  if(st<2){
+    h+='<div class="lock">'+ic('lock')+'<br><b class="pop">Not started yet</b><br>'+(st===0?'This step opens after you submit your request.':'We will start after your 2-hour edit time ends.')+'</div>';
+  }else if(st===2){
+    h+='<div class="note s-yellow"><i>'+ic('clock')+'</i><span>Your domain purchase is in the queue. Our executive will contact you shortly with the purchase details and confirmation.</span></div><ul class="steps">'+
+    row('g','✓','Request received','We have your three domain names.','Done')+
+    row('y','2','Executive is buying your domain','We are checking which name is free and buying it.','In queue')+
+    row('x','3','Confirmation sent to you','You will get the domain details by email.','Pending')+'</ul>';
+  }else{
+    h+='<div class="big"><div><small>Purchased for you</small><div class="dn">'+dn+'</div></div>'+chip('green','Confirmed')+'</div>'+
+    '<div class="grid"><div><small>Registered for</small><b>1 year</b></div><div><small>Purchased by</small><b>Our team</b></div><div><small>Ownership</small><b>Your account</b></div></div>'+
+    '<div class="note s-green" style="margin:0"><i>'+ic('check')+'</i><span>Your domain is bought and confirmed. We are now setting it up.</span></div>';
+  }
+  return h+'</div></div>';
+}
+function row(c,i,t,d,s){
+  var m={g:['g','green'],y:['y','yellow'],x:['x','grey'],b:['b','blue'],r:['r','red']}[c];
+  var col=c==='x'?'var(--mute)':'var(--'+c+'3)',bg=c==='x'?'var(--bg)':'var(--'+c+'1)',bd=c==='x'?'var(--line)':'var(--'+c+'2)';
+  return '<li><div class="ico" style="background:'+bg+';color:'+col+';border-color:'+bd+'">'+i+'</div><div class="m"><b>'+t+'</b><span class="d">'+d+'</span></div>'+chip(m[1],s)+'</li>';
+}
+function sec3(){
+  var st=S.stage,dn=esc(S.d[0]||DEMO[0]);
+  var ch=st<3?chip('grey','Not started'):st===3?chip('red','Pending'):st===4?chip('blue','In progress'):chip('green','Live');
+  var h='<div class="card c-g">'+head('g','3','DNS setup status','We connect your domain so it works on the internet.',ch)+'<div class="body">';
+  if(st<3){h+='<div class="lock">'+ic('globe')+'<br><b class="pop">Waiting for your domain</b><br>DNS setup starts right after your domain is confirmed.</div>'}
+  else{
+    var p=st===3?5:st===4?60:100;
+    h+='<div class="note '+(st===5?'s-green':st===3?'s-red':'s-blue')+'"><i>'+ic(st===5?'check':'clock')+'</i><span>'+(st===5?'<b>'+dn+'</b> is live. Your DNS setup is complete.':'DNS setup can take up to <b>72 hours</b>. Sometimes it goes live in just <b>10 minutes</b>.')+'</span></div>'+
+    '<div class="pct"><span>'+dn+'</span><span>'+p+'%</span></div><div class="bar" style="margin:0 0 14px"><div style="width:'+p+'%;background:'+(st===5?'var(--g3)':st===4?'var(--b3)':'var(--r3)')+'"></div></div><ul class="steps">'+
+    row('g','✓','Domain registered','Your domain is in your name.','Done')+
+    row(st===3?'r':'g',st===3?'!':'✓','Nameservers updated','We point your domain to our servers.',st===3?'Pending':'Done')+
+    row(st<4?'x':st===4?'b':'g',st===5?'✓':'3','DNS records added','Website and email records are being added.',st<4?'Pending':st===4?'In progress':'Done')+
+    row(st===5?'g':st===4?'y':'x',st===5?'✓':'4','Spreading across the internet','Servers around the world learn about your domain.',st===5?'Done':st===4?'In progress':'Pending')+
+    row(st===5?'g':'x',st===5?'✓':'5','Secure padlock (SSL) ready','Your site will open safely with https.',st===5?'Done':'Pending')+'</ul>';
+  }
+  return h+'</div></div>';
+}
+function track(){
+  var st=S.stage,a=st<2?(st===0?0:1):st<3?2:3;
+  var s=[st>=2?2:st>=0?(st===0?1:2):0,0,0];
+  var d1=st>=2,d2=st>=3,d3=st>=5;
+  var n=[['1','Request',d1?'done':'now',st===0?'Draft':st===1?'Submitted':'Accepted'],
+         ['2','Purchase',d2?'done':st>=2?'now':'',st<2?'Waiting':st===2?'In queue':'Confirmed'],
+         ['3','DNS setup',d3?'done':st>=3?'now':'',st<3?'Not started':st===3?'Pending':st===4?'In progress':'Live']];
+  var h='';
+  n.forEach(function(x,i){
+    if(i)h+='<div class="line'+(i===1&&d1||i===2&&d2?' done':'')+'"></div>';
+    h+='<div class="node '+x[2]+'"><div class="dot">'+(x[2]==='done'?'✓':x[0])+'</div><div><strong>'+x[1]+'</strong><small>'+x[3]+'</small></div></div>';
+  });
+  return h;
+}
+function render(){
+  document.getElementById('s1').innerHTML=sec1();
+  document.getElementById('s2').innerHTML=sec2();
+  document.getElementById('s3').innerHTML=sec3();
+  document.getElementById('track').innerHTML=track();
+  var dm=document.getElementById('demo');
+  dm.innerHTML='<b>Preview states:</b>'+stages.map(function(t,i){return '<button class="'+(i===S.stage?'on':'')+'" data-s="'+i+'">'+(i+1)+'. '+t+'</button>'}).join('');
+  document.getElementById('legend').innerHTML=chip('grey','Waiting')+chip('red','Pending')+chip('blue','Draft')+chip('yellow','Submitted')+chip('yellow','In queue')+chip('blue','In progress')+chip('green','Accepted')+chip('green','Confirmed')+chip('green','Done')+chip('green','Live');
+  check();
+}
+function check(){
+  var b=document.getElementById('go');if(!b)return;
+  var n=S.d.filter(function(x){return x.trim().length>2}).length;
+  b.disabled=!(n===3&&S.ok);
+}
+document.addEventListener('input',function(e){
+  if(e.target.dataset&&e.target.dataset.i!==undefined){S.d[+e.target.dataset.i]=e.target.value;check()}
+});
+document.addEventListener('change',function(e){if(e.target.id==='ok'){S.ok=e.target.checked;check()}});
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.dataset&&t.dataset.s!==undefined)setStage(+t.dataset.s);
+  if(t.id==='go'){if(S.stage===0){S.stage=1;S.end=Date.now()+TOTAL;render()}else{render()}}
+});
+setInterval(function(){
+  if(S.stage!==1)return;
+  var r=S.end-Date.now(),t=document.getElementById('tm'),b=document.getElementById('tb');
+  if(t)t.textContent=fmt(r);if(b)b.style.width=Math.max(0,r/TOTAL*100)+'%';
+  if(r<=0)setStage(2);
+},1000);
+render();
+</script>
+</body>
+</html>
