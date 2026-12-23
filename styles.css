@@ -174,6 +174,21 @@ body dialog.confirmBox[open]{position:fixed;inset:0;margin:auto;display:block;wi
 @media(max-width:680px){.paths,.benefits>div{grid-template-columns:1fr;gap:12px}.fork{border:0;height:0;width:2px}.flowNav{padding:12px}.intro h1{font-size:22px}.step{padding:12px}.flowNav a{font-size:12px}.confirmBox .foot button{padding:0 9px}}
 @media print{main.flowPage{display:block!important;border:none;zoom:.72}.flowNav{display:none}.flowPage *{break-inside:avoid}.flowPage .flowMap{break-inside:auto}}
 
+.passLabel{font-size:12px;font-weight:700;color:#52657d;margin:19px 0 8px}
+#passPreview{padding:14px;background:#f2f6fb;border-radius:14px}
+#options .setup{min-width:0;align-self:start}
+.busCard{--ink:#075985;background:white;color:#465c73;overflow:hidden;overflow-wrap:anywhere;border:1px solid var(--ink);border-radius:13px;margin:auto;width:100%;max-width:350px;font-size:12px;line-height:1.55;padding:0;box-shadow:0 4px 14px #16335410;print-color-adjust:exact}
+.passTop,.passBottom,.passPerson{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.passTop{background:var(--ink);color:white;padding:11px 13px;font-weight:700;font-size:14px}
+.passTop strong{font-size:10px;color:white;white-space:nowrap;letter-spacing:.06em}
+.passBody{padding:12px 14px}.passPerson{justify-content:start;margin-bottom:10px}.passPerson span{background:#eff6ff;color:var(--ink);border-radius:50%;padding:10px;font-weight:700}
+.passPerson b{font-size:15px}.passRoute,.passDates{color:var(--ink);font-weight:700}.passDates{margin-top:7px}
+.passBottom{background:#f1f5f9;padding:8px 14px;font-size:10px}
+.busCard.vertical{--ink:#047857;max-width:222px;text-align:center}
+.vertical .passPerson,.vertical .passTop{flex-direction:column;gap:4px}.vertical .passPerson span{font-size:22px;padding:14px}.vertical .passBody{padding:20px 8px}
+.busCard.mini{--ink:#5148a4;max-width:280px;font-size:10px;line-height:1.35}
+.mini .passTop,.mini .passBottom,.mini .passBody{padding:6px 10px}.mini .passPerson{margin-bottom:4px}.mini .passPerson span{display:none}.mini .passDates{margin-top:3px}
+@media print{.busCard{align-self:start;margin:0 auto;box-shadow:none}}
 
 /* Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans) PlusJakartaSans-Italic[wght].ttf: Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
 

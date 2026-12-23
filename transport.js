@@ -89,8 +89,19 @@ const roster=y=>d.students.filter(s=>serving(s).includes(y)&&s[y.dir]==y.id)
 function issue(id){let ids=id?[id]:[...sel];if(!ids.length)return fail('Select students first.')
 drawer('Generate Bus Pass',section(ids.length+' student(s)')+f('Pass design','format',d.cfg.format,['Classic landscape','Portrait','Compact'],true,'',true)+f('Issue date','from',day,'date',true)+f('Valid through','until',d.cfg.valid,'date',true)+check('print','Print after saving',true),a=>{if(a.until<a.from)return fail('Check validity dates.')
 d.cfg.format=a.format;ids.forEach(i=>get('students',i).pass={...a,no:'BP-'+i+'-'+String(Date.now()).slice(-5)});if(a.print)setTimeout(()=>printPass(ids),200)},'Save passes')}
-function printPass(ids){$('#paper').className=get('students',ids[0]).pass.format||d.cfg.format||'';$('#paper').innerHTML=ids.map(i=>{let s=get('students',i);return `<article><h2>${E(d.cfg.school)}</h2>BUS PASS · ${s.pass.no}<h1>${s.name}</h1>${s.grade} ${s.section} · ADM ${i}<br>${E(sn(s.stop))} · ${E(bn(s.bus))}<br>${serving(s).filter(y=>roster(y).includes(s)).map(y=>E(y.name)+' · '+y.dir+' '+y.points.find(o=>o.stop==s.stop).time).join('<br>')}<br>${displayDate(s.pass.from)} — ${displayDate(s.pass.until)}<br>Helpline ${E(d.cfg.phone||'—')}</article>`}).join('');window.print()}
 
+
+
+function passCard(s,pass,journey){
+let kind=pass.format==='Portrait'?'vertical':pass.format==='Compact'?'mini':'horizontal'
+return `<article class="busCard ${kind}"><div class="passTop"><span>${E(d.cfg.school)}</span><strong>BUS PASS</strong></div><div class="passBody"><div class="passPerson"><span>${E(s.name.split(' ').map(n=>n[0]).join('').slice(0,2))}</span><div><b>${E(s.name)}</b><div>${E(s.grade)} ${E(s.section)} · SID ${s.id}</div></div></div><div class="passRoute">${E(journey.stop)} · ${E(journey.bus)}</div>${journey.trips.map(t=>'<div>'+E(t)+'</div>').join('')}<div class="passDates">${displayDate(pass.from)} – ${displayDate(pass.until)}</div></div><div class="passBottom"><span>${E(pass.no)}</span><span>Helpline ${E(d.cfg.phone||'—')}</span></div></article>`
+}
+function samplePass(format,until){return passCard(students[0],{format,from:day,until,no:'BP-101-001'},{stop:'Golghar',bus:'UP 53 AT 4020',trips:['City Centre · Pickup 07:10','City Centre · Drop-off 14:40']})}
+function previewPass(){let e=$('#options').elements;$('#passPreview').innerHTML=samplePass(e.format.value,e.valid.value)}
+function printPass(ids){
+let paper=$('#paper');paper.className=''
+paper.innerHTML=ids.map(i=>{let s=get('students',i);return passCard(s,s.pass,{stop:sn(s.stop),bus:bn(s.bus),trips:serving(s).filter(y=>roster(y).includes(s)).map(y=>y.name+' · '+y.dir+' '+y.points.find(o=>o.stop==s.stop).time)})}).join('')
+window.print()}
 
 ;
 // vehicle.js
@@ -262,7 +273,7 @@ function settings(){
 let c=d.cfg
 function group(key,title,icon,values){
 return `<section class="setup"><h2>${ic(icon)}${title}</h2><div class="row">${f('New '+(key==='category'?'expense head':'service type'),key,'','text',false,'maxlength="50" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addType(this.name)}"')}${btn('Add',`addType('${key}')`,'plus','blue')}</div><div id="${key}List" class="typeList">${values.split(',').map(s=>s.trim()).filter(Boolean).map(chip).join('')}</div></section>`}
-return head('Settings','Manage vehicle expenses, service types and bus passes.',btn('Save settings','saveOptions()','check','green')+btn('Cancel','render()','x','red'))+`<form id="options" onsubmit="return false">${group('category','Expense heads','wallet',c.category)}${group('services','Service types','wrench',c.services||'Scheduled service,Repair,Tyres,Oil change,Breakdown')}<section class="setup"><h2>${ic('id-card')}Bus pass</h2>${f('Bus pass format','format',c.format,['Classic landscape','Portrait','Compact'])}${f('Default expiry date','valid',c.valid,'date',true)}</section></form>`}
+return head('Settings','Manage vehicle expenses, service types and bus passes.',btn('Save settings','saveOptions()','check','green')+btn('Cancel','render()','x','red'))+`<form id="options" onsubmit="return false">${group('category','Expense heads','wallet',c.category)}${group('services','Service types','wrench',c.services||'Scheduled service,Repair,Tyres,Oil change,Breakdown')}<section class="setup"><h2>${ic('id-card')}Bus pass</h2>${f('Bus pass format','format',c.format,['Classic landscape','Portrait','Compact'],false,'onchange="previewPass()"')}${f('Default expiry date','valid',c.valid,'date',true,'onchange="previewPass()"')}<div class="passLabel">Sample preview</div><div id="passPreview"></div></section></form>`}
 function chip(s){return `<span><b>${E(s)}</b>${btn('','this.parentElement.remove()','x','red')}</span>`}
 function addType(k){
 let x=$('#options').elements[k],v=x.value.trim(),list=$('#'+k+'List')
@@ -313,6 +324,7 @@ for(let x of grid.data.filter(x=>sel.has(x.id))){
 let s=get('students',x.id)
 pending[dt+'_'+dir+'_'+(s[dir]||0)+'_'+s.id]=absent?'Absent':dir==='Pickup'?'Boarded':'Dropped off'}
 sel.clear();render();fail('Attendance updated. Click Save attendance to confirm.')}
+
 
 
 
