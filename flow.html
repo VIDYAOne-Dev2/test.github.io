@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How school transport works</title>
+
+<link rel="stylesheet" href="styles.css"></head><body class="p-3 md:p-6">
+<main class="flowPage">
+<div class="flowNav"><a href="index.html"><i data-lucide="arrow-left"></i> Back to Transport</a><button onclick="window.print()"><i data-lucide="printer"></i>Print flow</button></div>
+<div class="intro"><span>School transport</span><h1>How school transport works</h1><p>Start with stops and fares. Add vehicles and trips when your school needs them. Select any step to open it.</p></div>
+<section class="flowMap" aria-label="School transport flow diagram">
+<a href="index.html?view=stops" class="step origin"><i data-lucide="map-pin"></i><div><h2>1. Add stoppages</h2><p>Enter the name, distance and fare for each stop.</p></div></a>
+<div class="fork"></div>
+<div class="paths">
+<section class="path simple"><h3>Stoppage only</h3><a class="step" href="index.html?view=allot"><i data-lucide="users"></i><div><h2>2. Choose a stop</h2><p>Find students by address or class. Select a stop and leave the vehicle and trips blank.</p></div></a><p>Useful when the office only needs stop lists and fares.</p></section>
+<section class="path"><h3>With vehicles and trips</h3>
+<a class="step" href="index.html?view=vehicles"><i data-lucide="bus"></i><div><h2>2. Register vehicles</h2><p>Record seats, ownership and documents.</p></div></a>
+<i data-lucide="arrow-down"></i>
+<a class="step" href="index.html?view=routes"><i data-lucide="route"></i><div><h2>3. Plan routes</h2><p>Link each route to its stops and buses.</p></div></a>
+<i data-lucide="arrow-down"></i>
+<a class="step" href="index.html?view=trips"><i data-lucide="calendar-clock"></i><div><h2>4. Schedule trips</h2><p>Set pickup and drop-off times. Add staff if known.</p></div></a></section>
+</div>
+<div class="fork join"></div>
+<a class="step origin" href="index.html?view=allot"><i data-lucide="graduation-cap"></i><div><h2>Save student allotments</h2><p>Assign one student or a group. Include a vehicle and trips if needed.</p></div></a>
+<div class="fork"></div>
+<div class="paths"><a class="step" href="index.html?view=passes"><i data-lucide="id-card"></i><div><h2>Issue bus passes</h2><p>Choose a design, set expiry dates and print passes.</p></div></a>
+<a class="step" href="index.html?view=attendance"><i data-lucide="clipboard-check"></i><div><h2>Mark daily attendance</h2><p>Record pickup and drop-off separately for each journey.</p></div></a></div>
+<div class="fork join"></div>
+<a class="step origin end" href="index.html?view=reports"><i data-lucide="chart-column"></i><div><h2>Review reports</h2><p>Check student lists, attendance, pass validity and vehicle expenses.</p></div></a>
+</section>
+<section class="benefits"><h2>How this helps your school</h2><div><article><b>School office</b><p>Find nearby students by address and assign their stop together.</p></article><article><b>Transport team</b><p>Compare student counts with seats on each run before dispatch.</p></article><article><b>School management</b><p>Review service, fuel and other costs and export records for follow-up.</p></article></div></section>
+</main><script src="icons.js"></script><script>lucide.createIcons()</script></body></html>
